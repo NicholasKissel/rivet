@@ -25,6 +25,11 @@
 		"check-types": "tsc --noEmit"
 	},
 	"dependencies": {
+		"@rivet-dev/agent-os-common": "*",
+		"@rivet-dev/agent-os-core": "*",
+		"@rivet-dev/agent-os-pi": "*",
+		"@rivet-dev/agent-os-s3": "*",
+		"@rivet-dev/agent-os-sandbox": "*",
 		"rivetkit": "*",
 		"zod": "^3.25.0"
 	},

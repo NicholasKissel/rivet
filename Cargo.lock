@@ -41,7 +41,9 @@ checksum = "aae1277d39aeec15cb388266ecc24b11c80469deae6067e17a1a7aa9e5c1f234"
 
 [[package]]
 name = "agent-os-bridge"
-version = "2.3.0-rc.11"
+version = "0.2.0-rc.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5be57dd811a6d0f3ad66c4aafe4b33095d15753d9c539585ec4c0dc11a33ad02"
 dependencies = [
  "serde",
  "serde_json",
@@ -49,7 +51,9 @@ dependencies = [
 
 [[package]]
 name = "agent-os-client"
-version = "2.3.0-rc.11"
+version = "0.2.0-rc.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c34651e6e03b24c6e65a6a73438914d0b28a6c583d229373ea7426ee99b895e9"
 dependencies = [
  "agent-os-bridge",
  "agent-os-sidecar",
@@ -75,7 +79,9 @@ dependencies = [
 
 [[package]]
 name = "agent-os-execution"
-version = "2.3.0-rc.11"
+version = "0.2.0-rc.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f73677ae65667f545e1334d990b10b3bd8f1f994b98a695277317b65f073d653"
 dependencies = [
  "agent-os-bridge",
  "agent-os-v8-runtime",
@@ -85,14 +91,14 @@ dependencies = [
  "nix 0.29.0",
  "serde",
  "serde_json",
- "tempfile",
  "tokio",
- "wat",
 ]
 
 [[package]]
 name = "agent-os-kernel"
-version = "2.3.0-rc.11"
+version = "0.2.0-rc.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "88c938da619e2d90e6015f4d74aaa40c90e10c7284a62e2a6a6f5b5137b934e3"
 dependencies = [
  "agent-os-bridge",
  "base64 0.22.1",
@@ -105,7 +111,9 @@ dependencies = [
 
 [[package]]
 name = "agent-os-sidecar"
-version = "2.3.0-rc.11"
+version = "0.2.0-rc.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8db2ecbd004cdd3edbc9da341d206a10b5173fc8bf8f9f241ca10779715f46b9"
 dependencies = [
  "agent-os-bridge",
  "agent-os-execution",
@@ -141,13 +149,13 @@ dependencies = [
  "tokio-rustls 0.26.2",
  "ureq 2.12.1",
  "url",
- "v8",
- "wat",
 ]
 
 [[package]]
 name = "agent-os-v8-runtime"
-version = "2.3.0-rc.11"
+version = "0.2.0-rc.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "855c129f1c363cdbc3b476651c3ae11cd9fe69ba9fcc95d631f280b05cf3658c"
 dependencies = [
  "agent-os-bridge",
  "ciborium",
@@ -3579,7 +3587,7 @@ dependencies = [
  "js-sys",
  "log",
  "wasm-bindgen",
- "windows-core 0.58.0",
+ "windows-core 0.61.2",
 ]
 
 [[package]]
@@ -3990,7 +3998,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "07033963ba89ebaf1584d767badaa2e8fcec21aedea6b8c0346d487d49c28667"
 dependencies = [
  "cfg-if",
- "windows-targets 0.48.5",
+ "windows-targets 0.52.6",
 ]
 
 [[package]]
@@ -7074,8 +7082,10 @@ dependencies = [
  "agent-os-client",
  "anyhow",
  "base64 0.22.1",
+ "bytes",
  "ciborium",
  "futures",
+ "http 1.3.1",
  "rivet-error",
  "rivetkit",
  "rivetkit-core",
@@ -7084,6 +7094,7 @@ dependencies = [
  "serde_json",
  "tokio",
  "tracing",
+ "uuid",
 ]
 
 [[package]]
@@ -9807,17 +9818,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "990065f2fe63003fe337b932cfb5e3b80e0b4d0f5ff650e6985b1048f62c8319"
 dependencies = [
  "leb128fmt",
- "wasmparser 0.244.0",
-]
-
-[[package]]
-name = "wasm-encoder"
-version = "0.248.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ac92cf547bc18d27ecc521015c08c353b4f18b84ab388bb6d1b6b682c620d9b6"
-dependencies = [
- "leb128fmt",
- "wasmparser 0.248.0",
+ "wasmparser",
 ]
 
 [[package]]
@@ -9828,8 +9829,8 @@ checksum = "bb0e353e6a2fbdc176932bbaab493762eb1255a7900fe0fea1a2f96c296cc909"
 dependencies = [
  "anyhow",
  "indexmap 2.14.0",
- "wasm-encoder 0.244.0",
- "wasmparser 0.244.0",
+ "wasm-encoder",
+ "wasmparser",
 ]
 
 [[package]]
@@ -9855,39 +9856,6 @@ dependencies = [
  "hashbrown 0.15.4",
  "indexmap 2.14.0",
  "semver",
-]
-
-[[package]]
-name = "wasmparser"
-version = "0.248.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "aa4439c5eee9df71ee0c6efb37f63b1fcb1fec38f85f5142c54e7ed05d33091a"
-dependencies = [
- "bitflags 2.10.0",
- "indexmap 2.14.0",
- "semver",
-]
-
-[[package]]
-name = "wast"
-version = "248.0.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "acc54622ed5a5cddafcdf152043f9d4aed54d4a653d686b7dfe874809fca99d7"
-dependencies = [
- "bumpalo",
- "leb128fmt",
- "memchr",
- "unicode-width",
- "wasm-encoder 0.248.0",
-]
-
-[[package]]
-name = "wat"
-version = "1.248.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d75cd9e510603909748e6ebab89f27cd04472c1d9d85a3c88a7a6fc51a1a7934"
-dependencies = [
- "wast",
 ]
 
 [[package]]
@@ -9998,7 +9966,7 @@ version = "0.1.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
 dependencies = [
- "windows-sys 0.48.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -10470,9 +10438,9 @@ dependencies = [
  "serde",
  "serde_derive",
  "serde_json",
- "wasm-encoder 0.244.0",
+ "wasm-encoder",
  "wasm-metadata",
- "wasmparser 0.244.0",
+ "wasmparser",
  "wit-parser",
 ]
 
@@ -10491,7 +10459,7 @@ dependencies = [
  "serde_derive",
  "serde_json",
  "unicode-xid",
- "wasmparser 0.244.0",
+ "wasmparser",
 ]
 
 [[package]]
